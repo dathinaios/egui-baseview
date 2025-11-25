@@ -405,6 +405,11 @@ where
                 }
             }
         }
+        // Request window focus when egui wants keyboard input
+        #[cfg(not(target_os = "linux"))]
+        if self.egui_ctx.wants_keyboard_input() && !window.has_focus() {
+            window.focus();
+        }
     }
 
     fn on_event(&mut self, _window: &mut Window, event: Event) -> EventStatus {
